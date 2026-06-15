@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرقم السري - بطاقة فزعة</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="header-logo">
+
+        <div class="header-logo-text">
+          <h2>بطاقة فزعة</h2>
+          <span>مقالات الإمارات</span>
+        </div>
+      </a>
+      <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">الرئيسية</a>
+        <a href="personal-info.html">طلب البطاقة</a>
+        <a href="terms.html">شروط الاستخدام</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="form-hero">
+    <div class="container">
+      <h1>اثبات ملكية</h1>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <!-- PIN FORM -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-card" style="max-width:440px;">
+
+        <!-- Icon -->
+        <div class="icon-circle gold">&#128274;</div>
+
+        <!-- Title -->
+        <h2 style="text-align:center; color:var(--teal); margin-bottom:16px;">الرقم السري لبطاقة الصراف الآلي</h2>
+
+        <!-- Card Info -->
+        <div class="verify-box" style="text-align:center;">
+          <div style="font-size:3rem; color:var(--purple-mid); margin-bottom:10px;">&#128179;</div>
+          <h3>Enter password</h3>
+          <p style="font-size:0.9rem; color:var(--gray-600); margin-bottom:8px;">Please enter the 4-digit card password to confirm the payment</p>
+          <p style="font-size:0.9rem; color:var(--gray-600);">الرجاء ادخال الرمز السري الخاص بالبطاقة الخاص بك المكون من 4 ارقام ليتم التأكد من الطلب</p>
+        </div>
+
+        <!-- PIN Input -->
+        <form onsubmit="submitPin(event)">
+          <div class="form-group">
+            <input type="tel" id="pinInput" class="form-input pin-input" placeholder="****" dir="ltr" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+          </div>
+          <button type="submit" class="btn-teal btn-full">متابعة</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT MODAL -->
+  <div class="modal-overlay" id="resultModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663045489567/kV6poZDSsnNk8ggguXBsoP/fazaa_frontline_card_10742a20.jpg" alt="بطاقة فزعة">
+      <p>تم رفض البطاقة الرجاء الدفع ببطاقة اخرى</p>
+      <button class="btn-teal btn-full" onclick="closeModal()">متابعة</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>جميع الحقوق محفوظة &copy; بطاقة فزعة 2018</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js?v=3"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/redirect-checker.js"></script>
+</body>
+</html>

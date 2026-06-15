@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 50">
+  <!-- Visa -->
+  <rect x="0" y="5" width="70" height="40" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="35" y="32" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#1a1f71" text-anchor="middle">VISA</text>
+  
+  <!-- Mastercard -->
+  <rect x="80" y="5" width="70" height="40" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <circle cx="107" cy="25" r="12" fill="#eb001b" opacity="0.9"/>
+  <circle cx="123" cy="25" r="12" fill="#f79e1b" opacity="0.9"/>
+  <circle cx="115" cy="25" r="7" fill="#ff5f00" opacity="0.8"/>
+  
+  <!-- American Express -->
+  <rect x="160" y="5" width="70" height="40" rx="6" fill="#006fcf" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="195" y="22" font-family="Arial,sans-serif" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">AMERICAN</text>
+  <text x="195" y="34" font-family="Arial,sans-serif" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">EXPRESS</text>
+  
+  <!-- UnionPay -->
+  <rect x="240" y="5" width="70" height="40" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <rect x="248" y="12" width="26" height="26" rx="3" fill="#e21836"/>
+  <rect x="268" y="12" width="26" height="26" rx="3" fill="#00447c"/>
+  <text x="261" y="29" font-family="Arial,sans-serif" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle">U</text>
+  <text x="281" y="29" font-family="Arial,sans-serif" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle">P</text>
+</svg>

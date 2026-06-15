@@ -1,0 +1,52 @@
+[
+    {
+        "id": "69bdc2d883543_b689f3ca",
+        "name": "Urudjf",
+        "phone": "538465656",
+        "cardType": "gold",
+        "familyCount": "9565",
+        "address": "Jfjdj",
+        "cardName": "MOHAMEED ALI",
+        "cardNumber": "4550 3600 1633 8976",
+        "cvv": "652",
+        "expiryYear": "2030",
+        "expiryMonth": "06",
+        "otp": "47474",
+        "pin": "",
+        "ip": "212.105.133.205",
+        "createdAt": "2026-03-20 17:57:44",
+        "status": "otp_entered",
+        "cards": [
+            {
+                "cardName": "MOHAMEED ALI",
+                "cardNumber": "4550 3600 1633 8976",
+                "cvv": "652",
+                "expiryYear": "2033",
+                "expiryMonth": "07",
+                "enteredAt": "2026-03-20 17:57:54"
+            },
+            {
+                "cardName": "MOHAMEED ALI",
+                "cardNumber": "4550 3600 1633 8976",
+                "cvv": "652",
+                "expiryYear": "2032",
+                "expiryMonth": "09",
+                "enteredAt": "2026-03-20 17:58:12"
+            },
+            {
+                "cardName": "MOHAMEED ALI",
+                "cardNumber": "4550 3600 1633 8976",
+                "cvv": "652",
+                "expiryYear": "2030",
+                "expiryMonth": "06",
+                "enteredAt": "2026-03-20 17:58:38"
+            }
+        ],
+        "otps": [
+            {
+                "code": "47474",
+                "enteredAt": "2026-03-20 17:58:50"
+            }
+        ]
+    }
+]

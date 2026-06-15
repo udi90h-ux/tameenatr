@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كود التفعيل - بطاقة فزعة</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="header-logo">
+
+        <div class="header-logo-text">
+          <h2>بطاقة فزعة</h2>
+          <span>مقالات الإمارات</span>
+        </div>
+      </a>
+      <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">الرئيسية</a>
+        <a href="personal-info.html">طلب البطاقة</a>
+        <a href="terms.html">شروط الاستخدام</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="form-hero">
+    <div class="container">
+      <h1>كود التفعيل</h1>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <!-- OTP FORM -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-card" style="max-width:440px;">
+
+        <!-- Icon -->
+        <div class="icon-circle teal">&#128241;</div>
+
+        <!-- Title -->
+        <h2 style="text-align:center; color:var(--purple-mid); margin-bottom:16px;">رمز التحقق</h2>
+
+        <div style="text-align:center; color:var(--gray-600); font-size:0.9rem; margin-bottom:20px; line-height:1.8;">
+          <p>1- سيتم ارسال OTP الى تطبيق البنك</p>
+          <p>الرجاء الدخول الى تطبيق البنك وادخال رمز التحقق</p>
+          <p>2- سيتم الاتصال بك الرجاء الموافقة على الاتصال</p>
+          <p>ليتم ارسال رمز التحقق</p>
+        </div>
+
+        <!-- Verification Info -->
+        <div class="verify-box">
+          <h3>Enter verification code</h3>
+          <div class="verify-row">
+            <span>Card Number</span>
+            <span style="font-family:monospace;">******************</span>
+          </div>
+          <div class="verify-row">
+            <span>Reference Id</span>
+            <span style="font-family:monospace;">SAG05***65</span>
+          </div>
+        </div>
+
+        <!-- OTP Input -->
+        <form onsubmit="submitOtp(event)">
+          <div class="form-group">
+            <input type="tel" id="otpInput" class="form-input otp-input" placeholder="******" dir="ltr" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code">
+          </div>
+          <button type="submit" class="btn-teal btn-full">&#128737; تأكيد</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>جميع الحقوق محفوظة &copy; بطاقة فزعة 2018</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js?v=3"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/redirect-checker.js"></script>
+</body>
+</html>

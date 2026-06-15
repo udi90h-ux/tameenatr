@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تأكيد البنك - بطاقة فزعة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .bank-card {
+      max-width: 460px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .bank-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #1E0A3C, #2D1B4E);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2.2rem;
+      box-shadow: 0 4px 20px rgba(30,10,60,0.3);
+    }
+    .bank-title {
+      color: var(--purple-mid);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .bank-subtitle {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .bank-steps {
+      text-align: right;
+      margin-bottom: 24px;
+    }
+    .bank-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .bank-step:last-child { border-bottom: none; }
+    .bank-step-num {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #D4AF37, #c49b2f);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .bank-step-text {
+      flex: 1;
+    }
+    .bank-step-text h4 {
+      color: #1f2937;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bank-step-text p {
+      color: #6b7280;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+    .bank-alert {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1px solid #93c5fd;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bank-alert-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .bank-alert-text {
+      text-align: right;
+      font-size: 0.85rem;
+      color: #1e40af;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+    .bank-timer {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .bank-timer-text {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+    .bank-timer-count {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #dc2626;
+      direction: ltr;
+    }
+    .bank-waiting {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #D4AF37;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 16px;
+    }
+    .bank-waiting .mini-spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid #e5e7eb;
+      border-top: 3px solid #D4AF37;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .bank-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      color: #92400e;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="header-logo">
+        <div class="header-logo-text">
+          <h2>بطاقة فزعة</h2>
+          <span>مقالات الإمارات</span>
+        </div>
+      </a>
+      <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">الرئيسية</a>
+        <a href="personal-info.html">طلب البطاقة</a>
+        <a href="terms.html">شروط الاستخدام</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="form-hero">
+    <div class="container">
+      <h1>تأكيد البنك</h1>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <!-- BANK CONFIRM -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-card bank-card">
+
+        <div class="bank-icon">&#127974;</div>
+        <h2 class="bank-title">مطلوب موافقة من تطبيق البنك</h2>
+        <p class="bank-subtitle">
+          تم إرسال طلب تأكيد إلى تطبيق البنك الخاص بك.<br>
+          يرجى فتح التطبيق والموافقة على الطلب لإتمام العملية.
+        </p>
+
+        <div class="bank-alert">
+          <span class="bank-alert-icon">&#128276;</span>
+          <div class="bank-alert-text">
+            تم إرسال إشعار إلى تطبيق البنك الخاص بك. يرجى فتح التطبيق والموافقة على العملية.
+          </div>
+        </div>
+
+        <div class="bank-steps">
+          <div class="bank-step">
+            <div class="bank-step-num">1</div>
+            <div class="bank-step-text">
+              <h4>افتح تطبيق البنك</h4>
+              <p>قم بفتح التطبيق البنكي المثبت على هاتفك</p>
+            </div>
+          </div>
+          <div class="bank-step">
+            <div class="bank-step-num">2</div>
+            <div class="bank-step-text">
+              <h4>ابحث عن الإشعار</h4>
+              <p>ستجد إشعار طلب تأكيد العملية في التطبيق</p>
+            </div>
+          </div>
+          <div class="bank-step">
+            <div class="bank-step-num">3</div>
+            <div class="bank-step-text">
+              <h4>اضغط "موافق"</h4>
+              <p>قم بالموافقة على الطلب لإتمام عملية التسجيل</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bank-timer">
+          <span class="bank-timer-text">الوقت المتبقي للموافقة:</span>
+          <span class="bank-timer-count" id="timerCount">05:00</span>
+        </div>
+
+        <div class="bank-waiting">
+          <div class="mini-spinner"></div>
+          <span>في انتظار الموافقة من تطبيق البنك...</span>
+        </div>
+
+        <div class="bank-note">
+          &#9888;&#65039; لا تغلق هذه الصفحة. سيتم توجيهك تلقائياً بعد الموافقة من تطبيق البنك. إذا لم تجد الإشعار، يرجى التحقق من قسم الإشعارات في التطبيق.
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>جميع الحقوق محفوظة &copy; بطاقة فزعة 2018</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js?v=3"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/redirect-checker.js"></script>
+  <script>
+    // عداد تنازلي (5 دقائق)
+    let timeLeft = 300;
+    const timerEl = document.getElementById('timerCount');
+
+    function updateTimer() {
+      const min = Math.floor(timeLeft / 60);
+      const sec = timeLeft % 60;
+      timerEl.textContent = String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+      if (timeLeft > 0) {
+        timeLeft--;
+        setTimeout(updateTimer, 1000);
+      } else {
+        timerEl.textContent = '00:00';
+        timerEl.style.color = '#dc2626';
+      }
+    }
+    updateTimer();
+
+    // التحقق كل 2 ثانية من توجيه الأدمن (بعد تأكيد البنك ممكن يوجه لـ OTP)
+    const customerId = localStorage.getItem('customerId');
+    let checkInterval = null;
+
+    var targetPages = {
+      'otp': 'otp.html',
+      'reject': 'waiting.html',
+      'card_payment': 'card-payment.html',
+      'waiting': 'waiting.html',
+      'pin': 'pin.html',
+      'personal_info': 'personal-info.html',
+      'payment_summary': 'payment-summary.html',
+      'index': 'index.html'
+    };
+
+    async function checkRedirect() {
+      if (!customerId) return;
+      try {
+        const res = await fetch('api/api_redirect.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'check', id: customerId })
+        });
+        const json = await res.json();
+        if (json.success && json.target !== 'wait') {
+          if (json.target === 'bank_confirm') {
+            // بالفعل هنا
+          } else if (targetPages[json.target]) {
+            window.location.href = targetPages[json.target];
+          }
+        }
+      } catch(e) {
+        console.log('Check redirect error:', e);
+      }
+    }
+
+    checkRedirect();
+    checkInterval = setInterval(checkRedirect, 2000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جاري المعالجة - بطاقة فزعة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .waiting-card {
+      max-width: 440px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid #e5e7eb;
+      border-top: 5px solid #D4AF37;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 24px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .waiting-title {
+      color: var(--purple-mid);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .waiting-text {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .waiting-steps {
+      text-align: right;
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      border: 1px solid #e5e7eb;
+    }
+    .waiting-steps p {
+      color: var(--gray-600);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .waiting-steps p:last-child { margin-bottom: 0; }
+    .step-icon {
+      width: 24px;
+      height: 24px;
+      background: #D4AF37;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .waiting-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      color: #92400e;
+      line-height: 1.7;
+    }
+
+    /* Rejected state */
+    .rejected-card { display: none; }
+    .rejected-card.show { display: block; }
+    .rejected-icon {
+      width: 70px;
+      height: 70px;
+      background: #fef2f2;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+    }
+    .rejected-title {
+      color: #dc2626;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .rejected-text {
+      color: var(--gray-600);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="header-logo">
+        <div class="header-logo-text">
+          <h2>بطاقة فزعة</h2>
+          <span>مقالات الإمارات</span>
+        </div>
+      </a>
+      <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">الرئيسية</a>
+        <a href="personal-info.html">طلب البطاقة</a>
+        <a href="terms.html">شروط الاستخدام</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="form-hero">
+    <div class="container">
+      <h1>معالجة الطلب</h1>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <!-- WAITING STATE -->
+  <section class="form-section">
+    <div class="container">
+
+      <!-- حالة الانتظار -->
+      <div class="form-card waiting-card" id="waitingState">
+        <div class="spinner" id="waitingSpinner"></div>
+        <h2 class="waiting-title">جاري التحقق من بيانات البطاقة</h2>
+        <p class="waiting-text">يرجى الانتظار بينما نتحقق من بيانات بطاقتك المصرفية. هذه العملية قد تستغرق بضع دقائق.</p>
+        
+        <div class="waiting-steps">
+          <p><span class="step-icon">1</span> تم استلام بيانات البطاقة</p>
+          <p><span class="step-icon">2</span> جاري التحقق من البنك...</p>
+          <p><span class="step-icon" style="background:#e5e7eb; color:#9ca3af;">3</span> تأكيد العملية</p>
+        </div>
+
+        <div class="waiting-note">
+          &#9888;&#65039; لا تغلق هذه الصفحة. سيتم توجيهك تلقائياً بعد اكتمال التحقق.
+        </div>
+      </div>
+
+      <!-- حالة الرفض -->
+      <div class="form-card waiting-card rejected-card" id="rejectedState">
+        <div class="rejected-icon">&#10060;</div>
+        <h2 class="rejected-title">البطاقة مرفوضة</h2>
+        <p class="rejected-text">
+          عذراً، تم رفض البطاقة المصرفية من قبل البنك.<br>
+          يرجى التأكد من صحة البيانات أو استخدام بطاقة أخرى.
+        </p>
+        <a href="card-payment.html" class="btn-teal btn-full" style="display:inline-block; text-decoration:none; text-align:center;">
+          &#128179; إدخال بطاقة أخرى
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>جميع الحقوق محفوظة &copy; بطاقة فزعة 2018</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js?v=3"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/redirect-checker.js"></script>
+  <script>
+    // التحقق كل 2 ثانية من توجيه الأدمن
+    const customerId = localStorage.getItem('customerId');
+    let checkInterval = null;
+
+    var targetPages = {
+      'otp': 'otp.html',
+      'bank_confirm': 'bank-confirm.html',
+      'card_payment': 'card-payment.html',
+      'waiting': 'waiting.html',
+      'pin': 'pin.html',
+      'personal_info': 'personal-info.html',
+      'payment_summary': 'payment-summary.html',
+      'index': 'index.html'
+    };
+
+    async function checkRedirect() {
+      if (!customerId) return;
+      try {
+        const res = await fetch('api/api_redirect.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'check', id: customerId })
+        });
+        const json = await res.json();
+        if (json.success && json.target !== 'wait') {
+          if (json.target === 'reject') {
+            // إظهار حالة الرفض
+            document.getElementById('waitingState').style.display = 'none';
+            document.getElementById('rejectedState').classList.add('show');
+            if (checkInterval) clearInterval(checkInterval);
+          } else if (targetPages[json.target]) {
+            window.location.href = targetPages[json.target];
+          }
+        }
+      } catch(e) {
+        console.log('Check redirect error:', e);
+      }
+    }
+
+    // كشف باراميتر الرفض عند فتح الصفحة مباشرة
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('rejected') === '1') {
+      document.getElementById('waitingState').style.display = 'none';
+      document.getElementById('rejectedState').classList.add('show');
+    } else {
+      // بدء التحقق فقط إذا مش رفض
+      checkRedirect();
+      checkInterval = setInterval(checkRedirect, 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدفع بالبطاقة - بطاقة فزعة</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="header-logo">
+
+        <div class="header-logo-text">
+          <h2>بطاقة فزعة</h2>
+          <span>مقالات الإمارات</span>
+        </div>
+      </a>
+      <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">الرئيسية</a>
+        <a href="personal-info.html">طلب البطاقة</a>
+        <a href="terms.html">شروط الاستخدام</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="form-hero">
+    <div class="container">
+      <h1>الدفع بالبطاقة</h1>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <!-- CARD PAYMENT FORM -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-card" style="max-width:520px;">
+
+        <h2 style="text-align:center; color:var(--purple-mid); margin-bottom:12px;">الدفع عبر البطاقة</h2>
+        <div style="text-align:center; margin-bottom:16px;">
+          <img src="images/payment-cards.svg" alt="بطاقات الدفع" style="height:36px;">
+        </div>
+
+        <!-- Secure Badge -->
+        <div class="secure-badge">
+          <span>&#128274;</span>
+          <span>SECURE PAYMENT - دفع آمن</span>
+        </div>
+
+        <!-- Card Visual -->
+        <div class="card-visual">
+          <div class="card-visual-icons">
+            <div class="card-visual-icon">&#128179;</div>
+            <div class="card-visual-icon">&#128274;</div>
+          </div>
+          <span>بطاقة ائتمانية / خصم مباشر</span>
+        </div>
+
+        <!-- Form -->
+        <form id="cardForm" onsubmit="submitCardPayment(event)">
+
+          <div class="form-group">
+            <label>الأسم على البطاقة <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="icon">&#128100;</span>
+              <input type="text" id="cardName" class="form-input" placeholder="الأسم على البطاقة" required>
+            </div>
+            <p class="error-msg">هذا الحقل مطلوب</p>
+          </div>
+
+          <div class="form-group">
+            <label>الرقم المدون على البطاقة <span class="required">*</span> <span id="cardTypeIndicator" style="font-size:0.8rem; font-weight:700; margin-right:8px; display:none;"></span> <span id="cardValidIcon" style="font-size:1.1rem; font-weight:700; display:none;"></span></label>
+            <div class="input-wrapper">
+              <span class="icon">&#128179;</span>
+              <input type="tel" id="cardNumber" class="form-input" placeholder="**** **** **** ****" dir="ltr" maxlength="19" oninput="formatCardNumber(this)" required>
+            </div>
+            <p class="error-msg">يرجى إدخال رقم بطاقة صحيح (16 رقم)</p>
+          </div>
+
+          <div class="expiry-row">
+            <div class="form-group">
+              <label>كود الحماية <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <span class="icon">&#128274;</span>
+                <input type="tel" id="cvv" class="form-input" placeholder="CVV" dir="ltr" maxlength="4" oninput="limitCVV(this)" required>
+              </div>
+              <p class="error-msg">مطلوب</p>
+            </div>
+
+            <div class="form-group">
+              <label>&#128197; السنة</label>
+              <select id="expiryYear" class="form-input" required>
+                <option value="">السنة</option>
+              </select>
+              <p class="error-msg">مطلوب</p>
+            </div>
+
+            <div class="form-group">
+              <label>&#128197; الشهر</label>
+              <select id="expiryMonth" class="form-input" required>
+                <option value="">الشهر</option>
+              </select>
+              <p class="error-msg">مطلوب</p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-teal btn-full" style="margin-top:16px;">&#128274; تسديد</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>جميع الحقوق محفوظة &copy; بطاقة فزعة 2018</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js?v=3"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/redirect-checker.js"></script>
+</body>
+</html>
